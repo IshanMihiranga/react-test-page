@@ -1,11 +1,11 @@
 const unsplash = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=600&q=70`;
 
+// Sellers (shops) on the LORA marketplace
 export const vendors = [
-  { id: "all", name: "All Stores" },
-  { id: "daraz", name: "Daraz" },
-  { id: "aliexpress", name: "AliExpress" },
-  { id: "amazon", name: "Amazon" },
-  { id: "ebay", name: "eBay" },
+  { id: "urban-nest", name: "Urban Nest" },
+  { id: "techhive", name: "TechHive" },
+  { id: "styleloft", name: "StyleLoft" },
+  { id: "island-mart", name: "Island Mart" },
 ];
 
 export const categories = [
@@ -43,7 +43,7 @@ const variants = [
   { suffix: " Pro", mult: 1.25 },
   { suffix: " Lite", mult: 0.8 },
 ];
-const sellerIds = ["daraz", "aliexpress", "amazon", "ebay"];
+const sellerIds = vendors.map((v) => v.id);
 
 export const products = Array.from({ length: base.length * variants.length }, (_, i) => {
   const b = base[i % base.length];

@@ -3,8 +3,8 @@ import { LogoMark } from "./Logo.jsx";
 
 const columns = [
   { title: "Customer Care", links: ["Help Center", "How to Buy", "Track Your Order", "Returns & Refunds", "Contact Us"] },
-  { title: "LORA", links: ["About LORA", "Careers", "Sell on LORA", "Affiliate Program", "Privacy Policy"] },
-  { title: "Partner Stores", links: ["Daraz", "AliExpress", "Amazon", "eBay", "Local Sellers"] },
+  { title: "LORA", links: ["About LORA", "Careers", "Affiliate Program", "Terms & Conditions", "Privacy Policy"] },
+  { title: "Make Money with Us", links: ["Sell on LORA", "Seller Center", "Seller Guidelines", "Advertise Your Products", "LORA University"] },
 ];
 
 const features = [

@@ -53,7 +53,7 @@ export default function Banner({ onShop }) {
               One cart. <span className="text-lora-red">Every store.</span>
             </p>
             <p className="mt-3 max-w-lg animate-fade-up text-base leading-relaxed text-lora-aqua/90 [animation-delay:320ms]">
-              Shop Daraz, AliExpress, Amazon and more in one place. Compare prices across sellers and check out once.
+              Thousands of trusted sellers in one place. Compare prices, discover new shops and check out once.
             </p>
 
             <div className="mt-8 flex animate-fade-up flex-wrap gap-3 [animation-delay:420ms]">

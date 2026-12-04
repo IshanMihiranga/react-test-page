@@ -3,11 +3,11 @@ import Banner from "../components/Banner.jsx";
 import Categories from "../components/Categories.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import Pagination from "../components/Pagination.jsx";
-import { categories, products, vendors } from "../data/products.js";
+import { categories, products } from "../data/products.js";
 
 const PER_PAGE = 12;
 
-export default function Home({ vendor, query }) {
+export default function Home({ query }) {
   const [category, setCategory] = useState(null);
   const [page, setPage] = useState(1);
   const productsRef = useRef(null);
@@ -16,15 +16,14 @@ export default function Home({ vendor, query }) {
     const q = query.trim().toLowerCase();
     return products.filter(
       (p) =>
-        (vendor === "all" || p.vendor === vendor) &&
         (!category || p.category === category) &&
         (!q || p.name.toLowerCase().includes(q))
     );
-  }, [vendor, category, query]);
+  }, [category, query]);
 
   useEffect(() => {
     setPage(1);
-  }, [vendor, category, query]);
+  }, [category, query]);
 
   const totalPages = Math.ceil(filtered.length / PER_PAGE);
   const visible = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
@@ -34,7 +33,6 @@ export default function Home({ vendor, query }) {
     productsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const vendorLabel = vendors.find((v) => v.id === vendor)?.name;
   const catLabel = categories.find((c) => c.id === category)?.name;
 
   return (
@@ -42,14 +40,14 @@ export default function Home({ vendor, query }) {
       <Banner onShop={() => productsRef.current?.scrollIntoView({ behavior: "smooth" })} />
       <Categories active={category} onSelect={setCategory} />
 
-      <section ref={productsRef} className="mx-auto max-w-7xl scroll-mt-36 px-4 pt-14 sm:px-6 lg:px-8" aria-labelledby="prod-title">
+      <section ref={productsRef} className="mx-auto max-w-7xl scroll-mt-44 md:scroll-mt-32 px-4 pt-14 sm:px-6 lg:px-8" aria-labelledby="prod-title">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 id="prod-title" className="text-2xl font-extrabold sm:text-3xl">
               {catLabel ?? "Just for you"}
             </h2>
             <p className="mt-1 text-sm text-lora-blue dark:text-lora-aqua">
-              {filtered.length} products · {vendorLabel}
+              {filtered.length} products from trusted sellers
             </p>
           </div>
         </div>
